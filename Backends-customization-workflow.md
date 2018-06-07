@@ -58,7 +58,7 @@ This way you custom changes will be exported under `config/customizations` folde
 ## How to manage `core.extension` config
 As `core.extension` config is used to track which modules are enabled, we need to make sure we won't conflict Falcon's default `core.extension` config.
 
-1. Grey-list: choose `core.extension` key under **CONDITIONAL SPLIT** section and save - This will Split `core.extension` config and when you enable or disable modules their state will be exported only in `config/customizations/core.extensions.yml` file.
+1. Grey-list: choose `core.extension` key under **CONDITIONAL SPLIT** section and save - This will Split `core.extension` config and when you enable or disable modules their state will be exported only in `config/customizations/core.extension.yml` file.
 2. Black-list: after enabling a module go to **Customizations** config split settings, choose all newly created config keys key under **COMPLETE SPLIT** section and save.
 3. Export config using Drush `docker-compose exec {container_name} drush config-export --root=/var/www/html/web`.
 
