@@ -12,15 +12,16 @@
 
 ### Generate custom Druapl module for `backend-gifts` service using Drupal concole
 
-Go to project's root directory.
-
-Run `docker-compose exec be_gifts ./vendor/bin/drupal generate:module --module-path="modules/custom"` and follow the interactive prompt.
+1. Go to project's root directory.
+1. Run `docker-compose exec be_gifts ./vendor/bin/drupal generate:module --module-path="modules/custom"` and follow the interactive prompt.
 
 Drupal console documentation can be checked [here](https://hechoendrupal.gitbooks.io/drupal-console/en/commands/generate-module.html)
 
 # How to add new contrib module
 
-Needs to be defined
+**NOTE: This not yet tested, if it works we will document exact steps how to use it:**
+
+[Composer Merge Plugin](https://github.com/wikimedia/composer-merge-plugin) might solve managing contributed module dependencies in child repos by adding something like `composer.local.json` or any custom name. So developers in child repo won't conflict with Falcon's composer.json file.
 
 # How to alter existing Falcon backend logic
 
