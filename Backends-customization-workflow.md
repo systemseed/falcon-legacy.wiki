@@ -1,4 +1,4 @@
-# Adding new custom Drupal modules
+# How to add new custom module 
 
 - Custom Drupal modules can be added under `backend-donations` and `backend-gifts` services. 
 - Custom Drupal modules must be added under `web/modules/custom/` directory of backend services.
@@ -18,10 +18,11 @@ Run `docker-compose exec be_gifts ./vendor/bin/drupal generate:module --module-p
 
 Drupal console documentation can be checked [here](https://hechoendrupal.gitbooks.io/drupal-console/en/commands/generate-module.html)
 
-# Adding new contrib Drupal modules
+# How to add new contrib module
+
 Needs to be defined
 
-# Altering code that is defined by Falcon
+# How to alter existing Falcon backend logic
 
 Falcon related modules reside in `modules/falcon` directory and developer must never edit and customize code in it. All Falcon related modules provide (should be providing) standard Drupal API ways of overriding existing functionality, logic or features. 
 
@@ -36,3 +37,9 @@ Also there are many ways to override existing Drupal module implementations, her
 * [Altering existing services, providing dynamic services](https://www.drupal.org/docs/8/api/services-and-dependency-injection/altering-existing-services-providing-dynamic-services)
 * [Altering existing routes and adding new routes based on dynamic ones](https://www.drupal.org/docs/8/api/routing-system/altering-existing-routes-and-adding-new-routes-based-on-dynamic-ones)
 * [Hooks API](https://api.drupal.org/api/drupal/core%21core.api.php/group/hooks/8.5.x)
+
+# How to work with Drupal configs
+
+All Falcon based projects might have different configurations and in order to manage those configurations and prevent conflicting with Falcon's default configuration all developers should use [config_split](https://www.drupal.org/project/config_split) module. Config split module gives us ability to define custom/project specific configurations and export/import them safely. 
+
+# Instructions
