@@ -42,4 +42,26 @@ Also there are many ways to override existing Drupal module implementations, her
 
 All Falcon based projects might have different configurations and in order to manage those configurations and prevent conflicting with Falcon's default configuration all developers should use [config_split](https://www.drupal.org/project/config_split) module. Config split module gives us ability to define custom/project specific configurations and export/import them safely. 
 
-# Instructions
+## How to use **config_split**
+**Important NOTE:** in order to manage `core.extension` config properly please see next section as it is different process.
+
+When project specific configuration modification or customization is needed developers must:
+
+1. Make those changes in a regular way.
+2. Go to config_split configuration page `/admin/config/development/configuration/config-split` and edit **Customizations** split settings.
+3. Grey-list: choose your project specific custom config keys under **CONDITIONAL SPLIT** section and save.
+4. Export config using Drush `docker-compose exec {container_name} drush config-export --root=/var/www/html/web`.
+
+This way you custom changes will be exported under `config/customizations` folder and Falcon's defauld `config/sync` folder will be untouched. 
+
+## How to manage `core.extension` config
+As `core.extension` config is used to track which modules are enabled, we need to make sure we won't conflict Falcon's default `core.extension` config.
+
+1. Grey-list: choose `core.extension` key under **CONDITIONAL SPLIT** section and save - This will Split `core.extension` config and when you enable or disable modules their state will be exported only in `config/customizations/core.extensions.yml` file.
+2. Black-list: after enabling a module go to **Customizations** config split settings, choose all newly created config keys key under **COMPLETE SPLIT** section and save.
+3. Export config using Drush `docker-compose exec {container_name} drush config-export --root=/var/www/html/web`.
+
+This way as those configs that were created by enabling new modules will be moved to `config/customizations` directory and won't conflict with Falcon's default `config/sync` directory. 
+
+
+
