@@ -57,8 +57,6 @@ This way you custom changes will be exported under `config/customizations` folde
 
 ## How to manage `core.extension` config
 
-> **THIS SECTION NEEDS TO BE UPDATED.**
-
 As `core.extension` config is used to track which modules are enabled, we need to make sure we won't conflict Falcon's default `core.extension` config.
 
 1. Grey-list: choose `core.extension` key under **CONDITIONAL SPLIT** section and save - This will Split `core.extension` config and when you enable or disable modules their state will be exported only in `config/customizations/core.extension.yml` file.
